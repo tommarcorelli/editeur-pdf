@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Éditeur PDF</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0b10">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sprite d'icônes (traits uniformes, remplace les emojis) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <g id="icon-open" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7a1 1 0 0 1 1-1h4l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+      </g>
+      <g id="icon-folder" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7a1 1 0 0 1 1-1h4l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+        <path d="M8 14h8" stroke-dasharray="1.5 2.5"/>
+      </g>
+      <g id="icon-save" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+        <path d="M8 3v6h7V3"/>
+        <path d="M7 21v-7h9v7"/>
+      </g>
+      <g id="icon-download" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/>
+        <path d="M7 11l5 5 5-5"/>
+        <path d="M4 20h15"/>
+      </g>
+      <g id="icon-undo" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 7 3 11l5 4"/>
+        <path d="M3 11h11a6 6 0 0 1 0 12h-3"/>
+      </g>
+      <g id="icon-redo" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 7l5 4-5 4"/>
+        <path d="M21 11H10a6 6 0 0 0 0 12h3"/>
+      </g>
+      <g id="icon-minus" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path d="M5 12h14"/>
+      </g>
+      <g id="icon-plus" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </g>
+      <g id="icon-chevron-left" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 6l-6 6 6 6"/>
+      </g>
+      <g id="icon-chevron-right" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 6l6 6-6 6"/>
+      </g>
+      <g id="icon-link" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 15l6-6"/>
+        <path d="M11 6l1.5-1.5a3.5 3.5 0 0 1 5 5L16 11"/>
+        <path d="M13 18l-1.5 1.5a3.5 3.5 0 0 1-5-5L8 13"/>
+      </g>
+      <g id="icon-scissors" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="6" r="2.5"/>
+        <circle cx="6" cy="18" r="2.5"/>
+        <path d="M8.5 7.5 20 19M20 5 8.5 16.5"/>
+      </g>
+      <g id="icon-cursor" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+        <path d="M6 4l12 7-5.2 1.3L15 19l-2.6 1-2.2-6.6L6 16z"/>
+      </g>
+      <g id="icon-type" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 7V5h12v2"/>
+        <path d="M12 5v14"/>
+        <path d="M9 19h6"/>
+      </g>
+      <g id="icon-highlighter" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 15l-4 4"/>
+        <path d="M6.5 12.5l9-9 5 5-9 9-5-5z"/>
+        <path d="M3 21l3-1 1-3"/>
+      </g>
+      <g id="icon-pencil" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20l1-4L16 5l3 3L8 19z"/>
+        <path d="M14 7l3 3"/>
+      </g>
+      <g id="icon-image" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/>
+        <circle cx="9" cy="10" r="1.6"/>
+        <path d="M4 18l5.5-5.5L13 16l3-3 4 4.5"/>
+      </g>
+      <g id="icon-signature" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 16c2-4 3-6 4.5-6s1 4 3 4 2.5-6 4.5-6 1.5 5 3 5 1.5-2 2-3"/>
+        <path d="M4 20h16"/>
+      </g>
+      <g id="icon-rotate" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12a8 8 0 1 1 2.6 5.9"/>
+        <path d="M4 17v-4h4"/>
+      </g>
+      <g id="icon-trash" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 7h14"/>
+        <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        <path d="M7 7l1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13"/>
+        <path d="M10 11v6M14 11v6"/>
+      </g>
+      <g id="icon-menu" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </g>
+      <g id="icon-layers" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l9 5-9 5-9-5z"/>
+        <path d="M3 13l9 5 9-5"/>
+      </g>
+      <g id="icon-document" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+        <path d="M14 3v5h5"/>
+      </g>
+      <g id="icon-alert" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 9v4"/>
+        <path d="M12 17h.01"/>
+        <path d="M10.3 4.3 2.8 18a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.3a1.7 1.7 0 0 0-3.4 0z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Barre d'outils principale -->
+  <header class="toolbar">
+    <button id="btn-toggle-tools" class="btn btn-icon mobile-only" title="Outils" hidden>
+      <svg class="icon"><use href="#icon-menu"/></svg>
+    </button>
+
+    <div class="toolbar-group">
+      <button id="btn-open" class="btn"><svg class="icon"><use href="#icon-open"/></svg><span>Ouvrir</span></button>
+      <input type="file" id="file-input" accept="application/pdf" hidden>
+      <button id="btn-open-project" class="btn" title="Reprendre un projet sauvegardé (.pdfproj)"><svg class="icon"><use href="#icon-folder"/></svg><span class="label-collapse">Reprendre un projet</span></button>
+      <input type="file" id="project-input" accept=".pdfproj,application/json" hidden>
+      <span id="file-name" class="file-name"></span>
+    </div>
+
+    <div class="toolbar-group" id="doc-tools" hidden>
+      <button id="btn-undo" class="btn btn-icon" title="Annuler"><svg class="icon"><use href="#icon-undo"/></svg></button>
+      <button id="btn-redo" class="btn btn-icon" title="Rétablir"><svg class="icon"><use href="#icon-redo"/></svg></button>
+      <div class="separator"></div>
+      <button id="btn-zoom-out" class="btn btn-icon" title="Zoom arrière"><svg class="icon"><use href="#icon-minus"/></svg></button>
+      <span id="zoom-level" class="readout">100%</span>
+      <button id="btn-zoom-in" class="btn btn-icon" title="Zoom avant"><svg class="icon"><use href="#icon-plus"/></svg></button>
+      <div class="separator"></div>
+      <button id="btn-prev-page" class="btn btn-icon" title="Page précédente"><svg class="icon"><use href="#icon-chevron-left"/></svg></button>
+      <span id="page-indicator" class="readout">- / -</span>
+      <button id="btn-next-page" class="btn btn-icon" title="Page suivante"><svg class="icon"><use href="#icon-chevron-right"/></svg></button>
+      <div class="separator"></div>
+      <button id="btn-merge" class="btn" title="Ajouter les pages d'un autre PDF à la suite"><svg class="icon"><use href="#icon-link"/></svg><span class="label-collapse">Fusionner</span></button>
+      <input type="file" id="merge-file-input" accept="application/pdf" hidden>
+      <button id="btn-split" class="btn" title="Exporter une plage de pages dans un nouveau PDF"><svg class="icon"><use href="#icon-scissors"/></svg><span class="label-collapse">Diviser</span></button>
+    </div>
+
+    <div class="toolbar-group" id="save-tools" hidden>
+      <button id="btn-save-project" class="btn" title="Sauvegarder l'état d'édition (ré-éditable plus tard)"><svg class="icon"><use href="#icon-save"/></svg><span class="label-collapse">Sauver le projet</span></button>
+      <button id="btn-export" class="btn btn-primary"><svg class="icon"><use href="#icon-download"/></svg><span>Enregistrer sous...</span></button>
+    </div>
+
+    <button id="btn-toggle-thumbs" class="btn btn-icon mobile-only" title="Pages" hidden>
+      <svg class="icon"><use href="#icon-layers"/></svg>
+    </button>
+  </header>
+
+  <div id="form-banner" class="form-banner" hidden>
+    <svg class="icon"><use href="#icon-document"/></svg>
+    <span>Ce PDF contient un formulaire — remplis les champs directement sur les pages, ils seront intégrés à l'export.</span>
+  </div>
+
+  <!-- Barre d'outils d'annotation (masquée tant qu'aucun PDF n'est ouvert) -->
+  <nav class="side-tools" id="side-tools" hidden>
+    <button class="tool-btn active" data-tool="select" title="Sélection (touche Suppr pour effacer une annotation sélectionnée)"><svg class="icon"><use href="#icon-cursor"/></svg></button>
+    <button class="tool-btn" data-tool="text" title="Ajouter du texte"><svg class="icon"><use href="#icon-type"/></svg></button>
+    <button class="tool-btn" data-tool="highlight" title="Surligner"><svg class="icon"><use href="#icon-highlighter"/></svg></button>
+    <button class="tool-btn" data-tool="draw" title="Dessiner"><svg class="icon"><use href="#icon-pencil"/></svg></button>
+    <button class="tool-btn" data-tool="image" title="Insérer une image"><svg class="icon"><use href="#icon-image"/></svg></button>
+    <input type="file" id="image-file-input" accept="image/png,image/jpeg" hidden>
+    <button id="btn-create-signature" class="tool-btn" title="Créer une signature"><svg class="icon"><use href="#icon-signature"/></svg></button>
+    <div class="tool-separator"></div>
+    <button class="tool-btn" data-tool="rotate-page" title="Pivoter la page"><svg class="icon"><use href="#icon-rotate"/></svg></button>
+    <button class="tool-btn" data-tool="delete-page" title="Supprimer la page"><svg class="icon"><use href="#icon-trash"/></svg></button>
+  </nav>
+
+  <!-- Zone principale -->
+  <main id="main-area">
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-zone-content">
+        <svg class="drop-icon"><use href="#icon-document"/></svg>
+        <p>Glissez un PDF ici ou cliquez sur « Ouvrir »</p>
+      </div>
+    </div>
+
+    <div id="viewer-container" class="viewer-container" hidden>
+      <div id="pages-wrapper"></div>
+    </div>
+  </main>
+
+  <!-- Panneau latéral miniatures pages (pour réordonner) -->
+  <aside id="thumbnails-panel" class="thumbnails-panel" hidden>
+    <h3>Pages</h3>
+    <div id="thumbnails-list"></div>
+  </aside>
+
+  <!-- Notifications discrètes -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Bibliothèques externes (CDN, pas de build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- Scripts de l'application -->
+  <script src="js/state.js" type="module"></script>
+  <script src="js/history.js" type="module"></script>
+  <script src="js/forms.js" type="module"></script>
+  <script src="js/project.js" type="module"></script>
+  <script src="js/signature.js" type="module"></script>
+  <script src="js/pdf-viewer.js" type="module"></script>
+  <script src="js/annotation-layer.js" type="module"></script>
+  <script src="js/page-manager.js" type="module"></script>
+  <script src="js/pdf-export.js" type="module"></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

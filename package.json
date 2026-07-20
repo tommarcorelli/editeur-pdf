@@ -1,0 +1,15 @@
+{
+  "name": "editeur-pdf-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests d'intégration (facultatifs) pour l'éditeur PDF. L'application elle-même ne nécessite aucun build ni dépendance : ces tests ne servent qu'au développement.",
+  "scripts": {
+    "test": "node tests/pdf-editing.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "canvas": "^2.11.2",
+    "pdfjs-dist": "^4.7.76",
+    "pdf-lib": "^1.17.1"
+  }
+}
